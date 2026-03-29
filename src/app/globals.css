@@ -1,0 +1,657 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #FFF5E1;
+  --color-foreground: #1a1a1a;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  /* ── Core Neobrutalism Vivid Color Palette ─────────────────────────── */
+  --neo-yellow: #FFE156;
+  --neo-pink: #FF6B9D;
+  --neo-blue: #56C1FF;
+  --neo-green: #7CFF6B;
+  --neo-purple: #C56BFF;
+  --neo-orange: #FF9F56;
+  --neo-red: #FF5656;
+  --neo-cyan: #56FFE1;
+  --neo-lime: #D4FF56;
+
+  /* Extended palette for richer variety */
+  --neo-magenta: #FF3CAC;
+  --neo-coral: #FF7676;
+  --neo-mint: #A8FFD2;
+  --neo-lavender: #E0B0FF;
+  --neo-peach: #FFCBA4;
+  --neo-sky: #87CEEB;
+
+  /* Design tokens */
+  --neo-border-width: 3px;
+  --neo-shadow-offset: 4px;
+  --neo-radius: 12px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* ── Dot pattern background texture ──────────────────────────────────── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+/* ── Neobrutalism Border Utilities ───────────────────────────────────── */
+.border-3 {
+  border-width: 3px;
+}
+
+.border-b-3 {
+  border-bottom-width: 3px;
+}
+
+.border-t-3 {
+  border-top-width: 3px;
+}
+
+.border-l-3 {
+  border-left-width: 3px;
+}
+
+.border-r-3 {
+  border-right-width: 3px;
+}
+
+/* ── Neobrutalism Shadow Utilities ───────────────────────────────────── */
+.neo-shadow-sm {
+  box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 1);
+}
+
+.neo-shadow {
+  box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+}
+
+.neo-shadow-md {
+  box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+}
+
+.neo-shadow-lg {
+  box-shadow: 8px 8px 0px 0px rgba(0, 0, 0, 1);
+}
+
+/* Colored shadow variants for extra pop */
+.neo-shadow-pink {
+  box-shadow: 4px 4px 0px 0px var(--neo-pink);
+}
+.neo-shadow-blue {
+  box-shadow: 4px 4px 0px 0px var(--neo-blue);
+}
+.neo-shadow-yellow {
+  box-shadow: 4px 4px 0px 0px var(--neo-yellow);
+}
+.neo-shadow-green {
+  box-shadow: 4px 4px 0px 0px var(--neo-green);
+}
+.neo-shadow-purple {
+  box-shadow: 4px 4px 0px 0px var(--neo-purple);
+}
+
+/* ── Neobrutalism Interactive States ─────────────────────────────────── */
+.neo-interactive {
+  transition: all 150ms ease;
+}
+
+.neo-interactive:hover {
+  box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+  transform: translate(-2px, -2px);
+}
+
+.neo-interactive:active {
+  box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 1);
+  transform: translate(4px, 4px);
+}
+
+/* ── Focus Visible — Neobrutalism-styled keyboard focus ──────────────── */
+*:focus-visible {
+  outline: 3px solid black;
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid black;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--neo-yellow), 4px 4px 0px 0px rgba(0, 0, 0, 1);
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid black;
+  outline-offset: 0px;
+  box-shadow: 0 0 0 4px var(--neo-blue);
+}
+
+/* ── Selection styling ───────────────────────────────────────────────── */
+::selection {
+  background: var(--neo-yellow);
+  color: black;
+}
+
+/* ── Scrollbar styling ───────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neo-pink);
+  border: 2px solid black;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff5a8f;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--neo-pink) var(--color-background);
+}
+
+/* ── Animated stripe for active progress bars ────────────────────────── */
+@keyframes progress-stripe {
+  0% { background-position: 0 0; }
+  100% { background-position: 16px 0; }
+}
+
+/* ── Fullscreen player slide-up animation ────────────────────────────── */
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0.8;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Fullscreen player slide-down animation (close) ──────────────────── */
+@keyframes slide-down {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100%);
+    opacity: 0.8;
+  }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.25s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+/* ── Slow pulse for artwork glow ─────────────────────────────────────── */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.02); }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+/* ── Equalizer bar animations for active speaker ─────────────────────── */
+@keyframes equalizer-1 {
+  0%, 100% { height: 30%; }
+  50% { height: 100%; }
+}
+@keyframes equalizer-2 {
+  0%, 100% { height: 60%; }
+  50% { height: 30%; }
+}
+@keyframes equalizer-3 {
+  0%, 100% { height: 45%; }
+  50% { height: 80%; }
+}
+
+.animate-equalizer-1 {
+  animation: equalizer-1 0.8s ease-in-out infinite;
+}
+.animate-equalizer-2 {
+  animation: equalizer-2 0.6s ease-in-out infinite;
+}
+.animate-equalizer-3 {
+  animation: equalizer-3 0.7s ease-in-out infinite;
+}
+
+/* ── Volume slider styling ───────────────────────────────────────────── */
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--neo-pink);
+  border: 2px solid black;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--neo-pink);
+  border: 2px solid black;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+}
+
+/* ── Slow spin for loading ring ──────────────────────────────────────── */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+/* ── Shimmer animation for loading states ────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ── Color cycle animation for loading accents ───────────────────────── */
+@keyframes color-cycle {
+  0%   { border-color: var(--neo-pink); }
+  16%  { border-color: var(--neo-yellow); }
+  33%  { border-color: var(--neo-blue); }
+  50%  { border-color: var(--neo-green); }
+  66%  { border-color: var(--neo-purple); }
+  83%  { border-color: var(--neo-orange); }
+  100% { border-color: var(--neo-pink); }
+}
+
+.animate-color-cycle {
+  animation: color-cycle 3s linear infinite;
+}
+
+/* ── Bounce-in for newly added items ─────────────────────────────────── */
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  50% {
+    transform: scale(1.02) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ── Wiggle animation for attention-grabbing elements ────────────────── */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2deg); }
+  75% { transform: rotate(2deg); }
+}
+
+.animate-wiggle {
+  animation: wiggle 0.3s ease-in-out;
+}
+
+/* ── Gradient text utility ───────────────────────────────────────────── */
+.neo-gradient-text {
+  background: linear-gradient(135deg, var(--neo-pink), var(--neo-purple), var(--neo-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Neo card base style ─────────────────────────────────────────────── */
+.neo-card {
+  border: 3px solid black;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+  background: white;
+}
+
+.neo-card-hover {
+  transition: all 150ms ease;
+}
+
+.neo-card-hover:hover {
+  box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+  transform: translate(-2px, -2px);
+}
+
+.neo-card-hover:active {
+  box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 1);
+  transform: translate(4px, 4px);
+}
+
+/* ── Neo button base ─────────────────────────────────────────────────── */
+.neo-btn {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 3px solid black;
+  border-radius: 10px;
+  box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+  transition: all 150ms ease;
+  cursor: pointer;
+}
+
+.neo-btn:hover {
+  box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+  transform: translate(-2px, -2px);
+}
+
+.neo-btn:active {
+  box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 1);
+  transform: translate(4px, 4px);
+}
+
+.neo-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 0.3);
+  transform: none;
+}
+
+.neo-btn:disabled:hover {
+  box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 0.3);
+  transform: none;
+}
+
+/* ── Neo badge base ──────────────────────────────────────────────────── */
+.neo-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 2px solid black;
+  border-radius: 6px;
+  padding: 2px 10px;
+  box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 1);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* ── Neo input base ──────────────────────────────────────────────────── */
+.neo-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: black;
+  background: white;
+  border: 3px solid black;
+  border-radius: 10px;
+  box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+  outline: none;
+  transition: all 150ms ease;
+}
+
+.neo-input:focus {
+  box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+  transform: translate(-2px, -2px);
+}
+
+.neo-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.neo-input::placeholder {
+  color: #9ca3af;
+}
+
+/* ── Zigzag decorative border ────────────────────────────────────────── */
+.neo-zigzag-top {
+  position: relative;
+}
+
+.neo-zigzag-top::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background:
+    linear-gradient(135deg, var(--color-background) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(225deg, var(--color-background) 33.33%, transparent 33.33%) 0 0;
+  background-size: 12px 6px;
+  background-repeat: repeat-x;
+}
+
+/* ── Decorative confetti dots (used sparingly) ───────────────────────── */
+.neo-confetti {
+  position: relative;
+}
+
+.neo-confetti::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--neo-yellow);
+  border: 2px solid black;
+  pointer-events: none;
+}
+
+/* ── Loading skeleton with vivid colors ──────────────────────────────── */
+.neo-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--neo-yellow) 0%,
+    var(--neo-pink) 25%,
+    var(--neo-blue) 50%,
+    var(--neo-green) 75%,
+    var(--neo-yellow) 100%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+  border-radius: 6px;
+  opacity: 0.3;
+}
+
+/* ── Line clamp utility ──────────────────────────────────────────────── */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Sticker/stacked paper effect for cards ──────────────────────────── */
+.neo-stacked::after {
+  content: "";
+  position: absolute;
+  inset: 4px -3px -3px 4px;
+  border: 3px solid black;
+  border-radius: 12px;
+  background: var(--neo-yellow);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ── Tooltip arrow pointing down ─────────────────────────────────────── */
+.neo-tooltip-arrow {
+  position: relative;
+}
+
+.neo-tooltip-arrow::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-right: 2px solid black;
+  border-bottom: 2px solid black;
+}
+
+/* ── Hover glow effect ───────────────────────────────────────────────── */
+.neo-glow:hover {
+  filter: drop-shadow(0 0 8px rgba(255, 107, 157, 0.4));
+}
+
+/* ── Striped background pattern for accent areas ─────────────────────── */
+.neo-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 8px,
+    rgba(0, 0, 0, 0.03) 8px,
+    rgba(0, 0, 0, 0.03) 16px
+  );
+}
+
+/* ── Cross-hatch pattern for empty/disabled states ───────────────────── */
+.neo-crosshatch {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(0, 0, 0, 0.02) 10px,
+      rgba(0, 0, 0, 0.02) 11px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 10px,
+      rgba(0, 0, 0, 0.02) 10px,
+      rgba(0, 0, 0, 0.02) 11px
+    );
+}
+
+/* ── Player expand/collapse transitions ─────────────────────────────── */
+
+/* Smooth fullscreen player content fade-in during expand */
+@keyframes player-content-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-player-content-enter {
+  animation: player-content-enter 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+/* Staggered content fade for fullscreen player sections */
+.player-stagger-1 { animation-delay: 0.06s; }
+.player-stagger-2 { animation-delay: 0.12s; }
+.player-stagger-3 { animation-delay: 0.18s; }
+.player-stagger-4 { animation-delay: 0.24s; }
+
+/* Top bar slide-in during expand */
+@keyframes player-topbar-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-player-topbar-enter {
+  animation: player-topbar-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+/* Controls slide-up during expand */
+@keyframes player-controls-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-player-controls-enter {
+  animation: player-controls-enter 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+/* Swipe handle pulse hint */
+@keyframes swipe-hint {
+  0%, 100% { opacity: 0.25; width: 2.5rem; }
+  50% { opacity: 0.5; width: 3rem; }
+}
+
+.animate-swipe-hint {
+  animation: swipe-hint 2.5s ease-in-out infinite;
+}
+
+/* Mini player tap-expand ripple effect */
+@keyframes tap-ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.animate-tap-ripple {
+  animation: tap-ripple 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
