@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus - Slide 02</title>
+  <style>
+    :root {
+      --bg: #081423;
+      --surface: #10253d;
+      --text: #f3f7fb;
+      --muted: #9eb4cb;
+      --accent: #ff8a30;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #020910;
+      font-family: "Pretendard", "Noto Sans KR", sans-serif;
+      color: var(--text);
+    }
+    .slide {
+      width: 720pt;
+      height: 405pt;
+      margin: 0 auto;
+      background: var(--bg);
+      padding: 44pt 48pt;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 18pt;
+    }
+    h1 {
+      margin: 0;
+      font-size: 30pt;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      max-width: 620pt;
+    }
+    .panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12pt;
+    }
+    .panel {
+      background: var(--surface);
+      padding: 16pt 14pt;
+      border-left: 5pt solid var(--accent);
+      display: grid;
+      align-content: start;
+      gap: 6pt;
+    }
+    h2 {
+      margin: 0;
+      font-size: 13pt;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    p {
+      margin: 0;
+      font-size: 13pt;
+      line-height: 1.32;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .sub {
+      font-size: 12.5pt;
+      line-height: 1.3;
+      color: #ffffff;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <section class="slide">
+    <h1>영어 팟캐스트를<br />따로 들을 시간은 없다</h1>
+    <div class="panels">
+      <article class="panel">
+        <h2>니즈</h2>
+        <p>운전 중, 이동 중</p>
+        <p class="sub">'한국어'로 들으면서</p>
+      </article>
+      <article class="panel">
+        <h2>목표</h2>
+        <p>짜투리 시간을</p>
+        <p class="sub">지식 시간으로 바꾸고 싶다</p>
+      </article>
+    </div>
+  </section>
+</body>
+</html>

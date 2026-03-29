@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus - Slide 01</title>
+  <style>
+    :root {
+      --bg: #081423;
+      --text: #f3f7fb;
+      --accent: #ff8a30;
+      --chip: #c93520;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #020910;
+      font-family: "Pretendard", "Noto Sans KR", sans-serif;
+      color: var(--text);
+    }
+    .slide {
+      width: 720pt;
+      height: 405pt;
+      margin: 0 auto;
+      background: var(--bg);
+      padding: 20pt 24pt 24pt;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 12pt;
+    }
+    .frame {
+      position: relative;
+      overflow: hidden;
+      border: 2pt solid #2a4a6d;
+    }
+    .photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .overlay {
+      position: absolute;
+      top: 12pt;
+      left: 12pt;
+      display: grid;
+      gap: 6pt;
+    }
+    .chip {
+      display: inline-block;
+      width: fit-content;
+      background: var(--chip);
+      color: #ffffff;
+      font-size: 11pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 6pt 10pt;
+    }
+    h1 {
+      margin: 0;
+      font-size: 23pt;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      max-width: 640pt;
+    }
+    p {
+      margin: 0;
+      font-size: 12.5pt;
+      line-height: 1.3;
+      color: #d8e4ef;
+      font-weight: 600;
+    }
+    .strong {
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .brand {
+      font-size: 12pt;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <section class="slide">
+    <article class="frame">
+      <img class="photo" src="./assets/eric-schmidt-hearing.png" alt="에릭 슈미트 청문회 스크린샷" />
+      <div class="overlay"><span class="chip">실제 사례</span></div>
+    </article>
+    <article>
+      <h1><span class="strong">'진짜'</span> 중요한 정보는 영어로 먼저 나온다</h1>
+      <p>한글로 번역되는데 너무 오래 걸린다</p>
+      <p>2025.04.09 발언 → 2025.05.13 한국어 번역 공개</p>
+      <p class="brand">NEXUS</p>
+    </article>
+  </section>
+</body>
+</html>

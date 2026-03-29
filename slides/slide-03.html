@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus - Slide 03</title>
+  <style>
+    :root {
+      --bg: #081423;
+      --surface: #10253d;
+      --text: #f3f7fb;
+      --accent: #ff8a30;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #020910;
+      font-family: "Pretendard", "Noto Sans KR", sans-serif;
+      color: var(--text);
+    }
+    .slide {
+      width: 720pt;
+      height: 405pt;
+      margin: 0 auto;
+      background: var(--bg);
+      padding: 28pt 30pt;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 12pt;
+    }
+    .content {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 12pt;
+      min-height: 0;
+    }
+    .left {
+      display: grid;
+      align-content: start;
+      gap: 8pt;
+      min-width: 0;
+    }
+    h1 {
+      margin: 0;
+      font-size: 23pt;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      max-width: 620pt;
+    }
+    .box {
+      background: var(--surface);
+      border-left: 5pt solid var(--accent);
+      padding: 14pt 12pt;
+      display: grid;
+      gap: 6pt;
+      align-content: start;
+    }
+    p {
+      margin: 0;
+      font-size: 13pt;
+      line-height: 1.28;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .accent { color: var(--accent); }
+    .shot-wrap {
+      display: grid;
+      align-content: start;
+      min-width: 0;
+    }
+    .shot {
+      width: 100%;
+      height: 215pt;
+      object-fit: cover;
+      border: 2pt solid #2a4a6d;
+      background: #ffffff;
+    }
+    .brand {
+      font-size: 12pt;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <section class="slide">
+    <h1>내가 만든 서비스 NEXUS</h1>
+    <section class="content">
+      <article class="left">
+        <article class="box">
+          <p>유튜브 URL 입력</p>
+          <p><span class="accent">→</span> 한국어 더빙 생성</p>
+          <p><span class="accent">→</span> 운전 중 청취</p>
+        </article>
+      </article>
+      <article class="shot-wrap">
+        <img class="shot" src="./assets/nexus-service-ui.png" alt="Nexus 서비스 UI 스크린샷" />
+      </article>
+    </section>
+    <p class="brand">NEXUS · KR DUB</p>
+  </section>
+</body>
+</html>
